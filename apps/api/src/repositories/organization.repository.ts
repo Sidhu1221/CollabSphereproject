@@ -1,0 +1,62 @@
+import supabase from "../lib/supabase";
+import { CreateOrganizationDTO, UpdateOrganizationDTO } from "../types/organization.types";
+
+export async function createOrganization(data: CreateOrganizationDTO) {
+  const { data: organization, error } = await supabase
+    .from("organizations")
+    .insert(data)
+    .select()
+    .single();
+
+  if (error) throw error;
+
+  return organization;
+}
+
+export async function getAllOrganizations() {
+  const { data, error } = await supabase
+    .from("organizations")
+    .select("*");
+
+  if (error) throw error;
+
+  return data ?? [];
+}
+
+export async function getOrganizationById(id: string) {
+  const { data, error } = await supabase
+    .from("organizations")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) throw error;
+
+  return data;
+}
+
+export async function updateOrganization(id: string, data: UpdateOrganizationDTO) {
+  const { data: organization, error } = await supabase
+    .from("organizations")
+    .update(data)
+    .eq("id", id)
+    .select()
+    .maybeSingle();
+
+  if (error) throw error;
+
+  return organization;
+}
+
+export async function deleteOrganization(id: string): Promise<boolean> {
+  const { data, error } = await supabase
+    .from("organizations")
+    .delete()
+    .eq("id", id)
+    .select()
+    .maybeSingle();
+
+  if (error) throw error;
+
+  return Boolean(data);
+}
