@@ -1,4 +1,4 @@
-import  supabase  from "../lib/supabase";
+import supabase from "../lib/supabase";
 import { CreateProjectDTO } from "../types/project.types";
 
 export async function createProject(data: CreateProjectDTO) {
