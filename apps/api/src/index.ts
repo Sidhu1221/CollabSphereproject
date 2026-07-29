@@ -1,12 +1,16 @@
 import express from "express";
+import projectRoutes from "./routes/project.routes";
 
 const app = express();
-const PORT = 5000;
+
+app.use(express.json());
+
+app.use("/projects", projectRoutes);
 
 app.get("/health", (_, res) => {
-    res.json({ status: "ok" });
+  res.json({ status: "ok" });
 });
 
-app.listen(PORT, () => {
-    console.log(`API running on http://localhost:${PORT}`);
+app.listen(5000, () => {
+  console.log("API running");
 });
