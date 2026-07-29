@@ -1,5 +1,11 @@
 import { Request, Response } from "express";
-import { createProjectService } from "../services/project.service";
+import {
+  createProjectService,
+  deleteProjectService,
+  getAllProjectsService,
+  getProjectByIdService,
+  updateProjectService,
+} from "../services/project.service";
 
 export async function createProjectController(
   req: Request,
@@ -9,6 +15,89 @@ export async function createProjectController(
     const project = await createProjectService(req.body);
 
     return res.status(201).json(project);
+  } catch (error: any) {
+    return res.status(500).json({
+      message: error.message,
+    });
+  }
+}
+
+export async function getAllProjectsController(
+  _req: Request,
+  res: Response
+) {
+  try {
+    const projects = await getAllProjectsService();
+
+    return res.status(200).json(projects);
+  } catch (error: any) {
+    return res.status(500).json({
+      message: error.message,
+    });
+  }
+}
+
+export async function getProjectByIdController(
+  req: Request,
+  res: Response
+) {
+  try {
+    const { id } = req.params;
+    const project = await getProjectByIdService(id);
+
+    if (!project) {
+      return res.status(404).json({
+        message: "Project not found",
+      });
+    }
+
+    return res.status(200).json(project);
+  } catch (error: any) {
+    return res.status(500).json({
+      message: error.message,
+    });
+  }
+}
+
+export async function updateProjectController(
+  req: Request,
+  res: Response
+) {
+  try {
+    const { id } = req.params;
+    const project = await updateProjectService(id, req.body);
+
+    if (!project) {
+      return res.status(404).json({
+        message: "Project not found",
+      });
+    }
+
+    return res.status(200).json(project);
+  } catch (error: any) {
+    return res.status(500).json({
+      message: error.message,
+    });
+  }
+}
+
+export async function deleteProjectController(
+  req: Request,
+  res: Response
+) {
+  try {
+    const { id } = req.params;
+    const isDeleted = await deleteProjectService(id);
+
+    if (!isDeleted) {
+      return res.status(404).json({
+        message: "Project not found",
+      });
+    }
+
+    return res.status(200).json({
+      message: "Project deleted successfully",
+    });
   } catch (error: any) {
     return res.status(500).json({
       message: error.message,
