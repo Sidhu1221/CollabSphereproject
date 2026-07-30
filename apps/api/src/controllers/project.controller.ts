@@ -43,6 +43,10 @@ export async function getProjectByIdController(
 ) {
   try {
     const { id } = req.params;
+    if (!id || typeof id !== "string") {
+      return res.status(400).json({ message: "Invalid project id" });
+    }
+
     const project = await getProjectByIdService(id);
 
     if (!project) {
@@ -65,6 +69,10 @@ export async function updateProjectController(
 ) {
   try {
     const { id } = req.params;
+    if (!id || typeof id !== "string") {
+      return res.status(400).json({ message: "Invalid project id" });
+    }
+
     const project = await updateProjectService(id, req.body);
 
     if (!project) {
@@ -87,6 +95,10 @@ export async function deleteProjectController(
 ) {
   try {
     const { id } = req.params;
+    if (!id || typeof id !== "string") {
+      return res.status(400).json({ message: "Invalid project id" });
+    }
+
     const isDeleted = await deleteProjectService(id);
 
     if (!isDeleted) {

@@ -76,3 +76,4 @@ export async function deleteApplication(id: string): Promise<boolean> {
 
   return Boolean(data);
 }
+

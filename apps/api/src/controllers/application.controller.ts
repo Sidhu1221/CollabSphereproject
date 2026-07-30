@@ -16,6 +16,24 @@ export async function createApplicationController(
 
     return res.status(201).json(application);
   } catch (error: any) {
+    if (error.message === "Project not found") {
+      return res.status(404).json({
+        message: error.message,
+      });
+    }
+  
+    if (error.message === "Applications are closed for this project") {
+      return res.status(400).json({
+        message: error.message,
+      });
+    }
+  
+    if (error.message === "Volunteer has already applied to this project") {
+      return res.status(409).json({
+        message: error.message,
+      });
+    }
+  
     return res.status(500).json({
       message: error.message,
     });
@@ -43,6 +61,10 @@ export async function getApplicationByIdController(
 ) {
   try {
     const { id } = req.params;
+    if (!id || typeof id !== "string") {
+      return res.status(400).json({ message: "Invalid application id" });
+    }
+
     const application = await getApplicationByIdService(id);
 
     if (!application) {
@@ -65,6 +87,10 @@ export async function updateApplicationController(
 ) {
   try {
     const { id } = req.params;
+    if (!id || typeof id !== "string") {
+      return res.status(400).json({ message: "Invalid application id" });
+    }
+
     const application = await updateApplicationService(id, req.body);
 
     if (!application) {
@@ -87,6 +113,10 @@ export async function deleteApplicationController(
 ) {
   try {
     const { id } = req.params;
+    if (!id || typeof id !== "string") {
+      return res.status(400).json({ message: "Invalid application id" });
+    }
+
     const isDeleted = await deleteApplicationService(id);
 
     if (!isDeleted) {

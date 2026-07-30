@@ -43,6 +43,10 @@ export async function getOrganizationByIdController(
 ) {
   try {
     const { id } = req.params;
+    if (!id || typeof id !== "string") {
+      return res.status(400).json({ message: "Invalid organization id" });
+    }
+
     const organization = await getOrganizationByIdService(id);
 
     if (!organization) {
@@ -65,6 +69,10 @@ export async function updateOrganizationController(
 ) {
   try {
     const { id } = req.params;
+    if (!id || typeof id !== "string") {
+      return res.status(400).json({ message: "Invalid organization id" });
+    }
+
     const organization = await updateOrganizationService(id, req.body);
 
     if (!organization) {
@@ -87,6 +95,10 @@ export async function deleteOrganizationController(
 ) {
   try {
     const { id } = req.params;
+    if (!id || typeof id !== "string") {
+      return res.status(400).json({ message: "Invalid organization id" });
+    }
+
     const isDeleted = await deleteOrganizationService(id);
 
     if (!isDeleted) {

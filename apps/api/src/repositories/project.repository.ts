@@ -60,3 +60,14 @@ export async function deleteProject(id: string): Promise<boolean> {
 
   return Boolean(data);
 }
+export async function getProjectStatus(id: string) {
+    const { data, error } = await supabase
+      .from("projects")
+      .select("status")
+      .eq("id", id)
+      .maybeSingle();
+  
+    if (error) throw error;
+  
+    return data;
+  }
