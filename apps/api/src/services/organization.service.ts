@@ -3,12 +3,20 @@ import {
   deleteOrganization,
   getAllOrganizations,
   getOrganizationById,
+  getOrganizationOwner,
   updateOrganization,
 } from "../repositories/organization.repository";
-import { CreateOrganizationDTO, UpdateOrganizationDTO } from "../types/organization.types";
 
-export async function createOrganizationService(data: CreateOrganizationDTO) {
-  return await createOrganization(data);
+import {
+  CreateOrganizationDTO,
+  UpdateOrganizationDTO,
+} from "../types/organization.types";
+
+export async function createOrganizationService(
+  userId: string,
+  data: CreateOrganizationDTO
+) {
+  return await createOrganization(userId, data);
 }
 
 export async function getAllOrganizationsService() {
@@ -19,10 +27,37 @@ export async function getOrganizationByIdService(id: string) {
   return await getOrganizationById(id);
 }
 
-export async function updateOrganizationService(id: string, data: UpdateOrganizationDTO) {
+export async function updateOrganizationService(
+  id: string,
+  userId: string,
+  data: UpdateOrganizationDTO
+) {
+  const organization = await getOrganizationOwner(id);
+
+  if (!organization) {
+    throw new Error("Organization not found");
+  }
+
+  if (organization.profile_id !== userId) {
+    throw new Error("Forbidden");
+  }
+
   return await updateOrganization(id, data);
 }
 
-export async function deleteOrganizationService(id: string): Promise<boolean> {
+export async function deleteOrganizationService(
+  id: string,
+  userId: string
+): Promise<boolean> {
+  const organization = await getOrganizationOwner(id);
+
+  if (!organization) {
+    throw new Error("Organization not found");
+  }
+
+  if (organization.profile_id !== userId) {
+    throw new Error("Forbidden");
+  }
+
   return await deleteOrganization(id);
 }

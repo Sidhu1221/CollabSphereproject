@@ -12,10 +12,22 @@ export async function createProjectController(
   res: Response
 ) {
   try {
-    const project = await createProjectService(req.body);
+    if (!req.user) {
+      return res.status(401).json({
+        message: "Unauthorized",
+      });
+    }
+
+    const project = await createProjectService(req.user.id, req.body);
 
     return res.status(201).json(project);
   } catch (error: any) {
+    if (error.message === "Organization not found") {
+      return res.status(404).json({
+        message: error.message,
+      });
+    }
+
     return res.status(500).json({
       message: error.message,
     });
@@ -43,8 +55,11 @@ export async function getProjectByIdController(
 ) {
   try {
     const { id } = req.params;
+
     if (!id || typeof id !== "string") {
-      return res.status(400).json({ message: "Invalid project id" });
+      return res.status(400).json({
+        message: "Invalid project id",
+      });
     }
 
     const project = await getProjectByIdService(id);
@@ -68,21 +83,40 @@ export async function updateProjectController(
   res: Response
 ) {
   try {
-    const { id } = req.params;
-    if (!id || typeof id !== "string") {
-      return res.status(400).json({ message: "Invalid project id" });
-    }
-
-    const project = await updateProjectService(id, req.body);
-
-    if (!project) {
-      return res.status(404).json({
-        message: "Project not found",
+    if (!req.user) {
+      return res.status(401).json({
+        message: "Unauthorized",
       });
     }
 
+    const { id } = req.params;
+
+    if (!id || typeof id !== "string") {
+      return res.status(400).json({
+        message: "Invalid project id",
+      });
+    }
+
+    const project = await updateProjectService(
+      id,
+      req.user.id,
+      req.body
+    );
+
     return res.status(200).json(project);
   } catch (error: any) {
+    if (error.message === "Project not found") {
+      return res.status(404).json({
+        message: error.message,
+      });
+    }
+
+    if (error.message === "Forbidden") {
+      return res.status(403).json({
+        message: error.message,
+      });
+    }
+
     return res.status(500).json({
       message: error.message,
     });
@@ -94,23 +128,38 @@ export async function deleteProjectController(
   res: Response
 ) {
   try {
-    const { id } = req.params;
-    if (!id || typeof id !== "string") {
-      return res.status(400).json({ message: "Invalid project id" });
-    }
-
-    const isDeleted = await deleteProjectService(id);
-
-    if (!isDeleted) {
-      return res.status(404).json({
-        message: "Project not found",
+    if (!req.user) {
+      return res.status(401).json({
+        message: "Unauthorized",
       });
     }
+
+    const { id } = req.params;
+
+    if (!id || typeof id !== "string") {
+      return res.status(400).json({
+        message: "Invalid project id",
+      });
+    }
+
+    await deleteProjectService(id, req.user.id);
 
     return res.status(200).json({
       message: "Project deleted successfully",
     });
   } catch (error: any) {
+    if (error.message === "Project not found") {
+      return res.status(404).json({
+        message: error.message,
+      });
+    }
+
+    if (error.message === "Forbidden") {
+      return res.status(403).json({
+        message: error.message,
+      });
+    }
+
     return res.status(500).json({
       message: error.message,
     });

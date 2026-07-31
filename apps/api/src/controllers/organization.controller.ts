@@ -12,7 +12,16 @@ export async function createOrganizationController(
   res: Response
 ) {
   try {
-    const organization = await createOrganizationService(req.body);
+    if (!req.user) {
+      return res.status(401).json({
+        message: "Unauthorized",
+      });
+    }
+
+    const organization = await createOrganizationService(
+      req.user.id,
+      req.body
+    );
 
     return res.status(201).json(organization);
   } catch (error: any) {
@@ -43,8 +52,11 @@ export async function getOrganizationByIdController(
 ) {
   try {
     const { id } = req.params;
+
     if (!id || typeof id !== "string") {
-      return res.status(400).json({ message: "Invalid organization id" });
+      return res.status(400).json({
+        message: "Invalid organization id",
+      });
     }
 
     const organization = await getOrganizationByIdService(id);
@@ -68,21 +80,40 @@ export async function updateOrganizationController(
   res: Response
 ) {
   try {
-    const { id } = req.params;
-    if (!id || typeof id !== "string") {
-      return res.status(400).json({ message: "Invalid organization id" });
-    }
-
-    const organization = await updateOrganizationService(id, req.body);
-
-    if (!organization) {
-      return res.status(404).json({
-        message: "Organization not found",
+    if (!req.user) {
+      return res.status(401).json({
+        message: "Unauthorized",
       });
     }
 
+    const { id } = req.params;
+
+    if (!id || typeof id !== "string") {
+      return res.status(400).json({
+        message: "Invalid organization id",
+      });
+    }
+
+    const organization = await updateOrganizationService(
+      id,
+      req.user.id,
+      req.body
+    );
+
     return res.status(200).json(organization);
   } catch (error: any) {
+    if (error.message === "Organization not found") {
+      return res.status(404).json({
+        message: error.message,
+      });
+    }
+
+    if (error.message === "Forbidden") {
+      return res.status(403).json({
+        message: error.message,
+      });
+    }
+
     return res.status(500).json({
       message: error.message,
     });
@@ -94,23 +125,38 @@ export async function deleteOrganizationController(
   res: Response
 ) {
   try {
-    const { id } = req.params;
-    if (!id || typeof id !== "string") {
-      return res.status(400).json({ message: "Invalid organization id" });
-    }
-
-    const isDeleted = await deleteOrganizationService(id);
-
-    if (!isDeleted) {
-      return res.status(404).json({
-        message: "Organization not found",
+    if (!req.user) {
+      return res.status(401).json({
+        message: "Unauthorized",
       });
     }
+
+    const { id } = req.params;
+
+    if (!id || typeof id !== "string") {
+      return res.status(400).json({
+        message: "Invalid organization id",
+      });
+    }
+
+    await deleteOrganizationService(id, req.user.id);
 
     return res.status(200).json({
       message: "Organization deleted successfully",
     });
   } catch (error: any) {
+    if (error.message === "Organization not found") {
+      return res.status(404).json({
+        message: error.message,
+      });
+    }
+
+    if (error.message === "Forbidden") {
+      return res.status(403).json({
+        message: error.message,
+      });
+    }
+
     return res.status(500).json({
       message: error.message,
     });

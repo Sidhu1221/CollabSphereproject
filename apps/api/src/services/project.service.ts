@@ -3,14 +3,31 @@ import {
   deleteProject,
   getAllProjects,
   getProjectById,
+  getProjectOwner,
   updateProject,
 } from "../repositories/project.repository";
-import { CreateProjectDTO, UpdateProjectDTO } from "../types/project.types";
+
+import { getOrganizationByProfileId } from "../repositories/organization.repository";
+
+import {
+  CreateProjectDTO,
+  UpdateProjectDTO,
+} from "../types/project.types";
 
 export async function createProjectService(
+  userId: string,
   data: CreateProjectDTO
 ) {
-  return await createProject(data);
+  const organization = await getOrganizationByProfileId(userId);
+
+  if (!organization) {
+    throw new Error("Organization not found");
+  }
+
+  return await createProject({
+    ...data,
+    organization_id: organization.id,
+  });
 }
 
 export async function getAllProjectsService() {
@@ -23,11 +40,39 @@ export async function getProjectByIdService(id: string) {
 
 export async function updateProjectService(
   id: string,
+  userId: string,
   data: UpdateProjectDTO
 ) {
+  const project = await getProjectOwner(id);
+
+  if (!project) {
+    throw new Error("Project not found");
+  }
+
+  const organization = await getOrganizationByProfileId(userId);
+
+  if (!organization || project.organization_id !== organization.id) {
+    throw new Error("Forbidden");
+  }
+
   return await updateProject(id, data);
 }
 
-export async function deleteProjectService(id: string): Promise<boolean> {
+export async function deleteProjectService(
+  id: string,
+  userId: string
+): Promise<boolean> {
+  const project = await getProjectOwner(id);
+
+  if (!project) {
+    throw new Error("Project not found");
+  }
+
+  const organization = await getOrganizationByProfileId(userId);
+
+  if (!organization || project.organization_id !== organization.id) {
+    throw new Error("Forbidden");
+  }
+
   return await deleteProject(id);
 }
