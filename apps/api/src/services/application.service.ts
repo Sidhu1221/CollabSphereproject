@@ -4,6 +4,7 @@ import {
   getAllApplications,
   getApplicationById,
   getApplicationByProjectAndVolunteer,
+  getApplicationVolunteer,
   updateApplication,
 } from "../repositories/application.repository";
 
@@ -11,6 +12,7 @@ import { getProjectStatus } from "../repositories/project.repository";
 import { CreateApplicationDTO, UpdateApplicationDTO } from "../types/application.types";
 
 export async function createApplicationService(
+  userId: string,
   data: CreateApplicationDTO
 ) {
   // 1. Check if project exists
@@ -29,7 +31,7 @@ export async function createApplicationService(
   const existingApplication =
     await getApplicationByProjectAndVolunteer(
       data.project_id,
-      data.volunteer_id
+      userId
     );
 
   if (existingApplication) {
@@ -39,7 +41,8 @@ export async function createApplicationService(
   // 4. Set default status
   const applicationData = {
     ...data,
-    status: data.status ?? "pending",
+    volunteer_id: userId,
+    status: "pending"
   };
 
   // 5. Create application
@@ -56,11 +59,47 @@ export async function getApplicationByIdService(id: string) {
 
 export async function updateApplicationService(
   id: string,
+  userId: string,
   data: UpdateApplicationDTO
 ) {
-  return await updateApplication(id, data);
+  const application = await getApplicationVolunteer(id);
+
+  if (!application) {
+    throw new Error("Application not found");
+  }
+
+  if (application.volunteer_id !== userId) {
+    throw new Error("Forbidden");
+  }
+
+  const updated = await updateApplication(id, data);
+
+  if (!updated) {
+    throw new Error("Application not found");
+  }
+
+  return updated;
 }
 
-export async function deleteApplicationService(id: string): Promise<boolean> {
-  return await deleteApplication(id);
+export async function deleteApplicationService(
+  id: string,
+  userId: string
+): Promise<boolean> {
+  const application = await getApplicationVolunteer(id);
+
+  if (!application) {
+    throw new Error("Application not found");
+  }
+
+  if (application.volunteer_id !== userId) {
+    throw new Error("Forbidden");
+  }
+
+  const isDeleted = await deleteApplication(id);
+
+  if (!isDeleted) {
+    throw new Error("Application not found");
+  }
+
+  return isDeleted;
 }

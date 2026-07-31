@@ -6,7 +6,8 @@ export async function signUp(
   fullName: string,
   email: string,
   password: string,
-  role: UserRole
+  role: UserRole,
+  skills: string[] = []
 ) {
   return supabase.auth.signUp({
     email,
@@ -15,6 +16,7 @@ export async function signUp(
       data: {
         full_name: fullName,
         role,
+        skills,
       },
     },
   });

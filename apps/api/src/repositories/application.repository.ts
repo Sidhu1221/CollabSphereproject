@@ -64,6 +64,18 @@ export async function updateApplication(id: string, data: UpdateApplicationDTO) 
   return application;
 }
 
+export async function getApplicationVolunteer(id: string) {
+  const { data, error } = await supabase
+    .from("applications")
+    .select("volunteer_id")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) throw error;
+
+  return data;
+}
+
 export async function deleteApplication(id: string): Promise<boolean> {
   const { data, error } = await supabase
     .from("applications")

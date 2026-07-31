@@ -1,5 +1,5 @@
 export interface CreateProjectDTO {
-  organization_id: string;
+  organization_id?: string;
   title: string;
   description: string;
   category?: string;
