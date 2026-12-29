@@ -5,9 +5,9 @@ import {
   getAllApplicationsController,
   getApplicationByIdController,
   updateApplicationController,
-} from "../controllers/application.controller";
-import { authenticateUser } from "../middleware/auth.middleware";
-import { requireRole } from "../middleware/role.middleware";
+} from "../controllers/application.controller.js";
+import { authenticateUser } from "../middleware/auth.middleware.js";
+import { requireRole } from "../middleware/role.middleware.js";
 
 const router = Router();
 

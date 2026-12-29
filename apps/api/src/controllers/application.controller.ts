@@ -5,7 +5,7 @@ import {
   getAllApplicationsService,
   getApplicationByIdService,
   updateApplicationService,
-} from "../services/application.service";
+} from "../services/application.service.js";
 
 export async function createApplicationController(
   req: Request,

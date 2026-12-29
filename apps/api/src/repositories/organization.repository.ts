@@ -1,5 +1,5 @@
-import supabase from "../lib/supabase";
-import { CreateOrganizationDTO, UpdateOrganizationDTO } from "../types/organization.types";
+import supabase from "../lib/supabase.js";
+import { CreateOrganizationDTO, UpdateOrganizationDTO } from "../types/organization.types.js";
 
 export async function createOrganization(
   userId: string,

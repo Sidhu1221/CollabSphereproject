@@ -5,12 +5,12 @@ import {
   getOrganizationById,
   getOrganizationOwner,
   updateOrganization,
-} from "../repositories/organization.repository";
+} from "../repositories/organization.repository.js";
 
 import {
   CreateOrganizationDTO,
   UpdateOrganizationDTO,
-} from "../types/organization.types";
+} from "../types/organization.types.js";
 
 export async function createOrganizationService(
   userId: string,

@@ -5,14 +5,14 @@ import {
   getProjectById,
   getProjectOwner,
   updateProject,
-} from "../repositories/project.repository";
+} from "../repositories/project.repository.js";
 
-import { getOrganizationByProfileId } from "../repositories/organization.repository";
+import { getOrganizationByProfileId } from "../repositories/organization.repository.js";
 
 import {
   CreateProjectDTO,
   UpdateProjectDTO,
-} from "../types/project.types";
+} from "../types/project.types.js";
 
 export async function createProjectService(
   userId: string,

@@ -1,14 +1,17 @@
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
 export class ProfileRepository {
-  private supabase: SupabaseClient;
+  private client?: SupabaseClient;
 
-  constructor() {
+  private get supabase(): SupabaseClient {
+    if (this.client) return this.client;
+
     const supabaseUrl = process.env.SUPABASE_URL || "";
     const supabaseKey =
       process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 
-    this.supabase = createClient(supabaseUrl, supabaseKey);
+    this.client = createClient(supabaseUrl, supabaseKey);
+    return this.client;
   }
 
   async getProfileById(userId: string): Promise<{ role: string } | null> {

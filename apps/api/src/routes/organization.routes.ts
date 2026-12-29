@@ -5,9 +5,9 @@ import {
   getAllOrganizationsController,
   getOrganizationByIdController,
   updateOrganizationController,
-} from "../controllers/organization.controller";
-import { authenticateUser } from "../middleware/auth.middleware";
-import { requireRole } from "../middleware/role.middleware";
+} from "../controllers/organization.controller.js";
+import { authenticateUser } from "../middleware/auth.middleware.js";
+import { requireRole } from "../middleware/role.middleware.js";
 
 const router = Router();
 

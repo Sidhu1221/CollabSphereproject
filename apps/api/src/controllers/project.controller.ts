@@ -5,7 +5,7 @@ import {
   getAllProjectsService,
   getProjectByIdService,
   updateProjectService,
-} from "../services/project.service";
+} from "../services/project.service.js";
 
 export async function createProjectController(
   req: Request,

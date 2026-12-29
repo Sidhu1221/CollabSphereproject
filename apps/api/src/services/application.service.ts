@@ -6,10 +6,10 @@ import {
   getApplicationByProjectAndVolunteer,
   getApplicationVolunteer,
   updateApplication,
-} from "../repositories/application.repository";
+} from "../repositories/application.repository.js";
 
-import { getProjectStatus } from "../repositories/project.repository";
-import { CreateApplicationDTO, UpdateApplicationDTO } from "../types/application.types";
+import { getProjectStatus } from "../repositories/project.repository.js";
+import { CreateApplicationDTO, UpdateApplicationDTO } from "../types/application.types.js";
 
 export async function createApplicationService(
   userId: string,

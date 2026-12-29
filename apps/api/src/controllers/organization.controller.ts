@@ -5,7 +5,7 @@ import {
   getAllOrganizationsService,
   getOrganizationByIdService,
   updateOrganizationService,
-} from "../services/organization.service";
+} from "../services/organization.service.js";
 
 export async function createOrganizationController(
   req: Request,

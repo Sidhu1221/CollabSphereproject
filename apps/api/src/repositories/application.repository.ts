@@ -1,5 +1,5 @@
-import supabase from "../lib/supabase";
-import { CreateApplicationDTO, UpdateApplicationDTO } from "../types/application.types";
+import supabase from "../lib/supabase.js";
+import { CreateApplicationDTO, UpdateApplicationDTO } from "../types/application.types.js";
 
 export async function createApplication(data: CreateApplicationDTO) {
   const { data: application, error } = await supabase

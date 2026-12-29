@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { ProfileRepository } from "../repositories/profile.repository";
+import { ProfileRepository } from "../repositories/profile.repository.js";
 
 const profileRepository = new ProfileRepository();
 

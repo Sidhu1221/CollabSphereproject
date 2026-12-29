@@ -1,8 +1,8 @@
 import express from "express";
 import cors from "cors";
-import projectRoutes from "./routes/project.routes";
-import organizationRoutes from "./routes/organization.routes";
-import applicationRoutes from "./routes/application.routes";
+import projectRoutes from "./routes/project.routes.js";
+import organizationRoutes from "./routes/organization.routes.js";
+import applicationRoutes from "./routes/application.routes.js";
 
 const app = express();
 
